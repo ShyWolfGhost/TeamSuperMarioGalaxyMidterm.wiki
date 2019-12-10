@@ -1,0 +1,7 @@
+One of the major system which had to be created for the project was gravity. Unity is able to simulate 3D physics, including gravity but it is unable to apply different directions of gravity to different object.
+
+To create the effect of continuous gravity on a non-regular planets, first you must define an axis which represents up and down. To do this we raycast directly down from an object like, for example, the player. If we assume that they start out oriented correctly then this raycast should be perpendicular to the ground the are standing on. As the player begins to walk forward, the will eventually walk off of the polygon they are standing on. When this happens, we raycast directly down from them again. Now this raycast will hit the next polygon of the ground they are attempting to walk on to. We can find the normal of that next polygon and treat that as the player’s new “up” direction. 
+
+As long as we continue to raycast down from the player and find the normal of whatever surface they are above we will be able to calculate a new “up” direction.
+
+This system does create issues such as when the player walks off one polygon and on to another it would normally appear to jump from one orientation to another. To solve this issue we keep a record of the previous 20 raycasts to create an average up direction over the past few frames to smooth the action of the of rotating around the planet.
